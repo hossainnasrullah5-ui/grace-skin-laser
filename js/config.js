@@ -6,7 +6,7 @@
 window.CLINIC_CONFIG = {
   brandName: "Grace Skin and Laser",
   brandTagline: "SKIN • LASER • HAIR CLINIC",
-  locationShort: "Road 103, Dhaka 1212",
+  locationShort: "Gulshan 2, Dhaka",
   address: "Block CEN(C), Level 5, Ventura Mall, House 14-A, Rd 103, Dhaka 1212",
   phonePrimary: "+880 1335-990044",
   phoneSecondary: "", // দ্বিতীয় আলাদা নম্বর থাকলে এখানে দাও, নাহলে ফাঁকা রাখো

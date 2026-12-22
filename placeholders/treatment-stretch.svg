@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 740" width="640" height="740">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9EBE7"/>
+      <stop offset="100%" stop-color="#EACAC2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="740" fill="url(#g)"/>
+  
+        <circle cx="524.8" cy="162.8" r="88" fill="#C57580" opacity="0.18"/>
+        <circle cx="115.19999999999999" cy="577.2" r="105" fill="#0B362E" opacity="0.08"/>
+        <circle cx="320.0" cy="296.0" r="62" fill="#FFFDFB" opacity="0.65"/>
+        <path d="M 320.0 229.4 C 346.0 259.0 346.0 347.79999999999995 320.0 370.0 C 294.0 347.79999999999995 294.0 259.0 320.0 229.4 Z" fill="#C57580" opacity="0.5"/>
+        <path d="M 320.0 244.20000000000002 L 320.0 370.0" stroke="#FFFDFB" stroke-width="1.5" opacity="0.8"/>
+        
+  <text x="320.0" y="562.4" font-family="Georgia, serif" font-size="35" font-weight="600" fill="#0B362E" text-anchor="middle">Stretch Mark Laser</text>
+  <text x="320.0" y="614.1999999999999" font-family="Arial, sans-serif" font-size="17" fill="#5C6865" text-anchor="middle">Post-Pregnancy Skin Care</text>
+  <rect x="180.0" y="647.5" width="280" height="28" rx="14" fill="rgba(11,54,46,0.08)"/>
+  <text x="320.0" y="665.5" font-family="monospace" font-size="12" fill="#0B362E" text-anchor="middle">images/treatment-stretch.jpg</text>
+</svg>

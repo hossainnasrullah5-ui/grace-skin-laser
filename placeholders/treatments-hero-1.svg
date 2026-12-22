@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBE8E4"/>
+      <stop offset="100%" stop-color="#EBC1B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#g)"/>
+  
+        <ellipse cx="300.0" cy="345.0" rx="204.00000000000003" ry="270.0" fill="#FFFDFB" opacity="0.45"/>
+        <circle cx="300.0" cy="255.00000000000003" r="87.0" fill="#C57580" opacity="0.22"/>
+        <circle cx="300.0" cy="255.00000000000003" r="66.0" fill="none" stroke="#0B362E" stroke-width="1.5" opacity="0.35"/>
+        <path d="M 156.0 570.0 Q 300.0 360.0 444.0 570.0 Z" fill="#0B362E" opacity="0.12"/>
+        <path d="M 84.00000000000001 120.0 Q 132.0 67.5 168.00000000000003 150.0" fill="none" stroke="#C8A46B" stroke-width="2" opacity="0.65"/>
+        <circle cx="504.0" cy="135.0" r="36" fill="#C8A46B" opacity="0.16"/>
+        
+  <text x="300.0" y="570.0" font-family="Georgia, serif" font-size="33" font-weight="600" fill="#0B362E" text-anchor="middle">Face & Skin Care</text>
+  <text x="300.0" y="622.5" font-family="Arial, sans-serif" font-size="16" fill="#5C6865" text-anchor="middle">Editorial Portrait Left</text>
+  <rect x="160.0" y="656.25" width="280" height="28" rx="14" fill="rgba(11,54,46,0.08)"/>
+  <text x="300.0" y="674.25" font-family="monospace" font-size="12" fill="#0B362E" text-anchor="middle">images/treatments-hero-1.jpg</text>
+</svg>

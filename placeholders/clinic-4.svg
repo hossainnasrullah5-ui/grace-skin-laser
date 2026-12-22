@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBF0ED"/>
+      <stop offset="100%" stop-color="#EED6CF"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="520" fill="url(#g)"/>
+  
+        <rect x="98.00000000000001" y="83.2" width="504.0" height="280.8" rx="20" fill="#FFFDFB" opacity="0.6" stroke="#0B362E" stroke-width="1.5" stroke-opacity="0.15"/>
+        <line x1="154.0" y1="166.4" x2="546.0" y2="166.4" stroke="#C57580" stroke-width="2" opacity="0.35"/>
+        <circle cx="350.0" cy="234.0" r="44" fill="#0B362E" opacity="0.09"/>
+        <path d="M 334.0 234.0 L 366.0 234.0 M 350.0 218.0 L 350.0 250.0" stroke="#0B362E" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+        
+  <text x="350.0" y="395.2" font-family="Georgia, serif" font-size="29" font-weight="600" fill="#0B362E" text-anchor="middle">Skin Mapping Suite</text>
+  <text x="350.0" y="431.59999999999997" font-family="Arial, sans-serif" font-size="14" fill="#5C6865" text-anchor="middle">Personalized Consultation</text>
+  <rect x="210.0" y="455.0" width="280" height="28" rx="14" fill="rgba(11,54,46,0.08)"/>
+  <text x="350.0" y="473.0" font-family="monospace" font-size="12" fill="#0B362E" text-anchor="middle">images/clinic-4.jpg</text>
+</svg>

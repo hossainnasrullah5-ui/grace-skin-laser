@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 880" width="760" height="880">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FADCD5"/>
+      <stop offset="100%" stop-color="#F1BBB6"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="880" fill="url(#g)"/>
+  
+        <ellipse cx="380.0" cy="404.8" rx="258.40000000000003" ry="316.8" fill="#FFFDFB" opacity="0.45"/>
+        <circle cx="380.0" cy="299.20000000000005" r="110.19999999999999" fill="#C57580" opacity="0.22"/>
+        <circle cx="380.0" cy="299.20000000000005" r="83.6" fill="none" stroke="#0B362E" stroke-width="1.5" opacity="0.35"/>
+        <path d="M 197.6 668.8 Q 380.0 422.4 562.4 668.8 Z" fill="#0B362E" opacity="0.12"/>
+        <path d="M 106.4 140.8 Q 167.2 79.2 212.8 176.0" fill="none" stroke="#C8A46B" stroke-width="2" opacity="0.65"/>
+        <circle cx="638.4" cy="158.4" r="36" fill="#C8A46B" opacity="0.16"/>
+        
+  <text x="380.0" y="668.8" font-family="Georgia, serif" font-size="42" font-weight="600" fill="#0B362E" text-anchor="middle">Radiant Beauty Portrait</text>
+  <text x="380.0" y="730.4" font-family="Arial, sans-serif" font-size="20" fill="#5C6865" text-anchor="middle">Sadie Aesthetics Hero Visual</text>
+  <rect x="240.0" y="770.0" width="280" height="28" rx="14" fill="rgba(11,54,46,0.08)"/>
+  <text x="380.0" y="788.0" font-family="monospace" font-size="12" fill="#0B362E" text-anchor="middle">images/hero-model.jpg</text>
+</svg>

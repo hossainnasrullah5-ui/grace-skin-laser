@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#124238"/>
+      <stop offset="100%" stop-color="#0A241F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="620" fill="url(#g)"/>
+  
+        <circle cx="144.0" cy="136.4" r="90" fill="#C8A46B" opacity="0.1"/>
+        <circle cx="672.0" cy="483.6" r="110" fill="#C57580" opacity="0.14"/>
+        <circle cx="400.0" cy="266.6" r="52" fill="#FFFDFB" opacity="0.18"/>
+        <circle cx="400.0" cy="266.6" r="36" fill="#FFFDFB" opacity="0.95"/>
+        <polygon points="391.0,253.60000000000002 391.0,279.6 415.0,266.6" fill="#0B362E"/>
+        
+  <text x="400.0" y="471.2" font-family="Georgia, serif" font-size="34" font-weight="600" fill="#FFFFFF" text-anchor="middle">Luxury Facial Therapy</text>
+  <text x="400.0" y="514.6" font-family="Arial, sans-serif" font-size="16" fill="#F4D9D4" text-anchor="middle">Clinic Walkthrough Preview</text>
+  <rect x="260.0" y="542.5" width="280" height="28" rx="14" fill="rgba(255,255,255,0.16)"/>
+  <text x="400.0" y="560.5" font-family="monospace" font-size="12" fill="#FFFDFB" text-anchor="middle">images/welcome-clinic.jpg</text>
+</svg>

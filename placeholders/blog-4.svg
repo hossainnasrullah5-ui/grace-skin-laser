@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF3F1"/>
+      <stop offset="100%" stop-color="#D6E3DE"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  
+        <circle cx="656.0" cy="110.0" r="88" fill="#C57580" opacity="0.18"/>
+        <circle cx="144.0" cy="390.0" r="105" fill="#0B362E" opacity="0.08"/>
+        <circle cx="400.0" cy="200.0" r="62" fill="#FFFDFB" opacity="0.65"/>
+        <path d="M 400.0 155.0 C 426.0 175.0 426.0 235.0 400.0 250.0 C 374.0 235.0 374.0 175.0 400.0 155.0 Z" fill="#C57580" opacity="0.5"/>
+        <path d="M 400.0 165.0 L 400.0 250.0" stroke="#FFFDFB" stroke-width="1.5" opacity="0.8"/>
+        
+  <text x="400.0" y="380.0" font-family="Georgia, serif" font-size="28" font-weight="600" fill="#0B362E" text-anchor="middle">PRP vs GFC Hair Loss</text>
+  <text x="400.0" y="415.0" font-family="Arial, sans-serif" font-size="13" fill="#5C6865" text-anchor="middle">Hair Restoration</text>
+  <rect x="260.0" y="437.5" width="280" height="28" rx="14" fill="rgba(11,54,46,0.08)"/>
+  <text x="400.0" y="455.5" font-family="monospace" font-size="12" fill="#0B362E" text-anchor="middle">images/blog-4.jpg</text>
+</svg>

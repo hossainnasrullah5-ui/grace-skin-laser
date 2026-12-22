@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#422129"/>
+      <stop offset="100%" stop-color="#1E0F13"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#g)"/>
+  
+        <circle cx="144.0" cy="105.6" r="90" fill="#C8A46B" opacity="0.1"/>
+        <circle cx="672.0" cy="374.40000000000003" r="110" fill="#C57580" opacity="0.14"/>
+        <circle cx="400.0" cy="206.4" r="52" fill="#FFFDFB" opacity="0.18"/>
+        <circle cx="400.0" cy="206.4" r="36" fill="#FFFDFB" opacity="0.95"/>
+        <polygon points="391.0,193.4 391.0,219.4 415.0,206.4" fill="#0B362E"/>
+        
+  <text x="400.0" y="364.8" font-family="Georgia, serif" font-size="26" font-weight="600" fill="#FFFFFF" text-anchor="middle">Why Clinical Lasers Work</text>
+  <text x="400.0" y="398.4" font-family="Arial, sans-serif" font-size="12" fill="#F4D9D4" text-anchor="middle">Dermatologist Q&A & Demo</text>
+  <rect x="260.0" y="420.0" width="280" height="28" rx="14" fill="rgba(255,255,255,0.16)"/>
+  <text x="400.0" y="438.0" font-family="monospace" font-size="12" fill="#FFFDFB" text-anchor="middle">images/video-2.jpg</text>
+</svg>

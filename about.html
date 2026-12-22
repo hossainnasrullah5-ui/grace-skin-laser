@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>About Us — Sadie Aesthetics Skin &amp; Laser Clinic</title>
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow">Our Story &amp; Standards</span>
+      <h1>About <span data-brand-name>Sadie Aesthetics</span></h1>
+      <p>Ethical, dermatologist-led aesthetic medicine in <span data-brand-location>Dhanmondi, Dhaka</span>—where international laser technology meets personalized, compassionate care.</p>
+    </div>
+  </section>
+
+  <!-- MISSION & OVERVIEW -->
+  <section class="section-pad bg-white">
+    <div class="container welcome-grid">
+      <div class="clinic-gallery-grid reveal">
+        <div class="clinic-photo"><img src="images/clinic-1.jpg" alt="Laser suite" onerror="this.onerror=null;this.src='images/placeholders/clinic-1.svg';"></div>
+        <div class="clinic-photo"><img src="images/clinic-2.jpg" alt="Reception" onerror="this.onerror=null;this.src='images/placeholders/clinic-2.svg';"></div>
+        <div class="clinic-photo"><img src="images/clinic-3.jpg" alt="Sterile room" onerror="this.onerror=null;this.src='images/placeholders/clinic-3.svg';"></div>
+        <div class="clinic-photo"><img src="images/clinic-4.jpg" alt="Consultation" onerror="this.onerror=null;this.src='images/placeholders/clinic-4.svg';"></div>
+      </div>
+
+      <div class="reveal">
+        <span class="eyebrow">Clinical Philosophy</span>
+        <h2 class="section-title">Safe Science. <span>Honest Guidance.</span></h2>
+        <p style="color:var(--text-body);margin-bottom:16px;">
+          <strong data-brand-name>Sadie Aesthetics</strong> was founded with a clear standard: aesthetic care should never feel rushed, intimidating, or sales-driven. Every skin type tells a unique story, and every procedure should be led by certified medical doctors.
+        </p>
+        <p style="color:var(--text-body);margin-bottom:24px;">
+          We invest exclusively in globally recognized laser systems, authentic medical-grade serums, and hospital-level sterilization so you receive predictable, glowing results with complete peace of mind.
+        </p>
+        <div class="welcome-highlights">
+          <div class="welcome-highlight-pill"><span>✦</span> Honest Skin Assessments</div>
+          <div class="welcome-highlight-pill"><span>✦</span> Zero Hidden Charges</div>
+          <div class="welcome-highlight-pill"><span>✦</span> Private Female Suites</div>
+          <div class="welcome-highlight-pill"><span>✦</span> Post-Visit WhatsApp Care</div>
+        </div>
+        <button class="btn btn-primary" data-open-booking="Clinic Visit & Consultation">Book a Consultation →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLETE TREATMENT DIRECTORY CHECKLIST -->
+  <section class="section-pad bg-blush-soft">
+    <div class="container">
+      <div class="section-head-center reveal">
+        <span class="eyebrow">What We Offer</span>
+        <h2 class="section-title">Comprehensive Care <span>Under One Roof</span></h2>
+        <p class="section-subtitle">Explore our full spectrum of medically approved face, skin, laser, and hair restoration therapies.</p>
+      </div>
+
+      <ul class="checklist-3col reveal">
+        <li>HydraFacial MD &amp; Glass Skin</li>
+        <li>Fractional CO2 Laser Resurfacing</li>
+        <li>PRP Facial &amp; Microneedling</li>
+        <li>Laser Acne &amp; Spot Removal</li>
+        <li>Melasma &amp; Pigmentation Care</li>
+        <li>Anti-Aging Micro-Botox</li>
+        <li>Dermal &amp; Lip Filler Sculpting</li>
+        <li>Glutathione &amp; Vitamin C Glow IV</li>
+        <li>Painless Diode Laser Hair Removal</li>
+        <li>Stretch Mark Laser Therapy</li>
+        <li>Precision Mole &amp; Skin Tag Removal</li>
+        <li>Q-Switched Laser Tattoo Removal</li>
+        <li>Advanced Hair PRP Therapy</li>
+        <li>Next-Gen GFC Hair Restoration</li>
+        <li>Alopecia &amp; Medical Scalp Care</li>
+      </ul>
+
+      <div style="text-align:center;margin-top:36px;">
+        <a href="treatments.html" class="btn btn-rose">Explore Treatment Details →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section class="section-pad bg-white">
+    <div class="container">
+      <div class="section-head-center reveal">
+        <span class="eyebrow">Our Medical Board</span>
+        <h2 class="section-title">Meet Our <span>Specialists</span></h2>
+        <p class="section-subtitle">Dedicated dermatologists and aesthetic consultants guiding every step of your care.</p>
+      </div>
+      <div class="doctors-grid" id="about-doctors-mount"></div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderDoctorsInto("about-doctors-mount");
+    });
+  </script>
+</body>
+</html>

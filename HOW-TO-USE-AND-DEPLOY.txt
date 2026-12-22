@@ -1,0 +1,75 @@
+====================================================================
+SADIE AESTHETICS — MULTI-PAGE CLINIC WEBSITE GUIDE
+====================================================================
+
+1. HOW TO VIEW ON YOUR LAPTOP RIGHT NOW
+--------------------------------------------------------------------
+Unzip this folder, then double-click "index.html" to open it in Chrome or Edge.
+All 5 pages (Home, About, Treatments, Blog, Contact), dropdown menus,
+Before & After draggable sliders, and WhatsApp booking modals work immediately!
+
+
+2. HOW TO REBRAND IN 30 SECONDS (e.g., FOR "GRACE SKIN AND LASER")
+--------------------------------------------------------------------
+Open "js/config.js" in Notepad or VS Code and change:
+  - brandName: "Grace Skin and Laser"
+  - address: "(their Dhaka address)"
+  - phonePrimary: "(their phone)"
+  - whatsappNumber: "8801XXXXXXXXX" (their WhatsApp without + or spaces)
+  - email: "(their email)"
+Save the file — ALL 5 PAGES update automatically!
+
+
+3. HOW TO REPLACE PLACEHOLDER IMAGES WITH REAL IMAGEN PHOTOS (NO CODING!)
+--------------------------------------------------------------------
+Right now the website automatically shows luxury blush/emerald editorial
+placeholders from "images/placeholders/" so nothing ever looks broken.
+
+To use your own hyper-realistic Imagen photos, simply save your .jpg images
+directly inside the "images/" folder with these EXACT filenames. The website
+will automatically detect and display them!
+
+TOP 10 PRIORITY PHOTOS TO GENERATE FIRST (MAKES 90% OF THE IMPACT):
+  1. images/hero-model.jpg
+     Prompt: "Ultra-realistic luxury skincare campaign portrait of a radiant young woman with glowing clear glass skin, soft warm smile, touching cheek gently, soft blush pink studio backdrop, natural sunlight, Vogue beauty editorial photography, 8k, photorealistic"
+
+  2. images/welcome-clinic.jpg
+     Prompt: "Photorealistic luxury dermatology clinic interior, female dermatologist in crisp white coat gently performing a glowing facial treatment on a relaxed patient, warm neutral lighting, emerald green plants, modern aesthetic sanctuary, 8k"
+
+  3. images/treatment-hydrafacial.jpg
+     Prompt: "Close-up editorial skincare photography of a HydraFacial hydro-dermabrasion wand gliding smoothly over glowing hydrated skin in a luxury aesthetic clinic, soft blush and white tones, ultra-realistic"
+
+  4. images/treatment-co2.jpg
+     Prompt: "Photorealistic dermatology treatment room, specialist in blue sterile gloves performing gentle facial laser skin rejuvenation on a calm woman, clean bright clinical aesthetic"
+
+  5. images/treatment-prp.jpg
+     Prompt: "Luxury aesthetic skincare photography, dermatologist performing gentle microneedling facial glow therapy in a bright modern clinic, ultra realistic, soft pastel tones"
+
+  6. images/treatment-acne.jpg
+     Prompt: "Beauty editorial macro portrait of clear radiant skin, soft rose-gold lighting, clean dermatology clinic aesthetic, ultra realistic 8k"
+
+  7. images/ba-acne-before.jpg  &  images/ba-acne-after.jpg
+     (Close-up cheek skin texture before vs smooth glowing clear skin after, matching lighting & angle)
+
+  8. images/doctor-1.jpg, images/doctor-2.jpg, images/doctor-3.jpg
+     Prompt: "Professional editorial portrait of a confident South Asian dermatologist in a tailored white medical coat with stethoscope, warm trustworthy smile, modern luxury clinic background, soft natural lighting, 8k"
+
+  9. images/clinic-1.jpg, clinic-2.jpg, clinic-3.jpg, clinic-4.jpg
+     Prompt: "Architectural interior photography of a luxury modern dermatology and laser clinic, minimalist white and soft blush aesthetic, deep emerald accents, modern medical laser equipment, spotless luxury reception lounge, 8k"
+
+  10. images/faq-visual.jpg, treatments-hero-1.jpg, treatments-hero-2.jpg
+      (Clean luxury beauty & facial treatment portraits)
+
+
+4. FREE CLEAN LINK HOSTING (NO "github.io"!)
+--------------------------------------------------------------------
+OPTION A — NETLIFY DROP (FASTEST — 60 SECONDS):
+  1. Go to https://app.netlify.com/drop (sign in free with GitHub/Google).
+  2. Drag and drop the unzipped "sadie-aesthetics-website" folder into the box.
+  3. Go to Site Configuration -> Change site name -> e.g. "sadie-aesthetics" or "grace-skin-laser-demo".
+  4. Your clean live link is ready: https://sadie-aesthetics.netlify.app
+
+OPTION B — GITHUB + VERCEL (BEST FOR EASY UPDATES):
+  1. Upload this folder to a new GitHub repository.
+  2. Go to https://vercel.com -> Add New Project -> Import the repo -> Deploy.
+  3. Clean live link: https://sadie-aesthetics.vercel.app

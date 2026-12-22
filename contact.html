@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Contact &amp; Location — Sadie Aesthetics Clinic</title>
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow">Get In Touch</span>
+      <h1>Contact <span>Our Clinic</span></h1>
+      <p>Have a question about treatments, pricing, or dermatologist availability? Send us a message directly or visit us in <span data-brand-location>Dhanmondi, Dhaka</span>.</p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-blush">
+    <div class="container contact-grid">
+      <div class="contact-form-card reveal">
+        <span class="eyebrow">Send An Inquiry</span>
+        <h2 class="section-title" style="font-size:2.2rem;">Direct Message to Our Desk</h2>
+        <p style="color:var(--text-body);margin-bottom:26px;">Fill out the form below—your message connects straight to our clinic WhatsApp team for a fast, private reply.</p>
+
+        <form id="contactPageForm">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="ctName">Your Full Name *</label>
+              <input type="text" id="ctName" class="form-control" placeholder="e.g., Sarah Rahman" required>
+            </div>
+            <div class="form-group">
+              <label for="ctPhone">Mobile Number *</label>
+              <input type="tel" id="ctPhone" class="form-control" placeholder="017XX-XXXXXX" required>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="ctEmail">Email Address</label>
+              <input type="email" id="ctEmail" class="form-control" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="ctSubject">Interested Treatment</label>
+              <select id="ctSubject" class="form-control">
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="HydraFacial / Face Care">HydraFacial / Face Care</option>
+                <option value="Acne Scar / CO2 Laser">Acne Scar / CO2 Laser</option>
+                <option value="Laser Hair Removal">Laser Hair Removal</option>
+                <option value="Hair PRP / GFC">Hair PRP / GFC</option>
+                <option value="Botox & Dermal Fillers">Botox &amp; Dermal Fillers</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ctMsg">Your Message *</label>
+            <textarea id="ctMsg" class="form-control" placeholder="Tell us your skin or hair concern, or preferred consultation time..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message via WhatsApp →</button>
+        </form>
+      </div>
+
+      <div class="contact-info-stack reveal">
+        <div class="contact-info-card">
+          <div class="contact-info-icon">📞</div>
+          <div>
+            <h4>Hotline &amp; WhatsApp</h4>
+            <a href="#" id="ctPhone1Link" data-brand-phone>+880 1700-000000</a>
+            <a href="#" id="ctPhone2Link" data-brand-phone2>+880 1800-000000</a>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <h4>Clinic Location</h4>
+            <p data-brand-address>House 42, Road 9/A, Satmasjid Road, Dhanmondi, Dhaka 1209</p>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-info-icon">✉️</div>
+          <div>
+            <h4>Email Support</h4>
+            <a href="#" id="ctEmailLink" data-brand-email>care@sadieaesthetics.com</a>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-info-icon">🕒</div>
+          <div>
+            <h4>Opening Hours</h4>
+            <p data-brand-hours>Sat – Thu: 11:00 AM – 8:30 PM | Fri: 3:00 PM – 8:30 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount" data-hide-cta="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const C = window.CLINIC_CONFIG;
+      document.getElementById("ctPhone1Link").href = "tel:" + C.phonePrimary.replace(/\s+/g, "");
+      document.getElementById("ctPhone2Link").href = "tel:" + C.phoneSecondary.replace(/\s+/g, "");
+      document.getElementById("ctEmailLink").href = "mailto:" + C.email;
+
+      document.getElementById("contactPageForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("ctName").value.trim();
+        const phone = document.getElementById("ctPhone").value.trim();
+        const email = document.getElementById("ctEmail").value.trim();
+        const subject = document.getElementById("ctSubject").value;
+        const message = document.getElementById("ctMsg").value.trim();
+
+        const text =
+          `Assalamu Alaikum ${C.brandName}!\n` +
+          `New Website Inquiry:\n\n` +
+          `• Name: ${name}\n` +
+          `• Phone: ${phone}\n` +
+          (email ? `• Email: ${email}\n` : "") +
+          `• Topic: ${subject}\n` +
+          `• Message: ${message}`;
+
+        window.open(`https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        showToast("Opening WhatsApp to send your inquiry!");
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>

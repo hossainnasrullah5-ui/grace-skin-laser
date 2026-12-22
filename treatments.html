@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Treatments — Sadie Aesthetics Skin, Laser &amp; Hair Clinic</title>
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <!-- DOUBLE ARCH HERO -->
+  <section class="treatments-hero">
+    <div class="container treatments-hero-grid">
+      <div>
+        <span class="eyebrow">Personalized Aesthetics</span>
+        <h1 class="section-title" style="font-size:clamp(2.5rem,4.8vw,3.9rem);">Modern Aesthetic Treatments For <span>Face, Body, &amp; Hair.</span></h1>
+        <p class="section-subtitle" style="margin-bottom:28px;">
+          Achieve confident, natural aesthetic transformation with clinically safe, dermatologist-supervised lasers and therapies in <span data-brand-location>Dhanmondi, Dhaka</span>.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px;">
+          <a href="#face-care" class="btn btn-primary btn-sm">Face Care</a>
+          <a href="#body-care" class="btn btn-outline btn-sm">Body &amp; Skin Care</a>
+          <a href="#hair-care" class="btn btn-outline btn-sm">Hair Care</a>
+        </div>
+        <button class="btn btn-rose" data-open-booking="Treatment Consultation">Book Free Guidance Slot →</button>
+      </div>
+
+      <div class="double-arch-visual">
+        <div class="arch-a">
+          <img src="images/treatments-hero-1.jpg" alt="Face care radiance" onerror="this.onerror=null;this.src='images/placeholders/treatments-hero-1.svg';">
+        </div>
+        <div class="arch-b">
+          <img src="images/treatments-hero-2.jpg" alt="Natural glowing skin" onerror="this.onerror=null;this.src='images/placeholders/treatments-hero-2.svg';">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACE CARE SECTION -->
+  <section class="section-pad bg-white" id="face-care">
+    <div class="container">
+      <div class="cat-divider-head">
+        <h2>Face Care Treatments</h2>
+        <div class="cat-divider-line"></div>
+        <button class="know-more-btn" data-open-booking="Face Care Consultation">Book Appointment <span class="circle-ic">↗</span></button>
+      </div>
+      <div class="treatment-detail-grid" id="face-care-grid"></div>
+    </div>
+  </section>
+
+  <!-- BODY & SKIN CARE SECTION -->
+  <section class="section-pad bg-blush-soft" id="body-care">
+    <div class="container">
+      <div class="cat-divider-head">
+        <h2>Body &amp; Skin Care Treatments</h2>
+        <div class="cat-divider-line"></div>
+        <button class="know-more-btn" data-open-booking="Body & Skin Care Consultation">Book Appointment <span class="circle-ic">↗</span></button>
+      </div>
+      <div class="treatment-detail-grid" id="body-care-grid"></div>
+    </div>
+  </section>
+
+  <!-- HAIR CARE SECTION -->
+  <section class="section-pad bg-white" id="hair-care">
+    <div class="container">
+      <div class="cat-divider-head">
+        <h2>Hair Care &amp; Restoration</h2>
+        <div class="cat-divider-line"></div>
+        <button class="know-more-btn" data-open-booking="Hair Care Consultation">Book Appointment <span class="circle-ic">↗</span></button>
+      </div>
+      <div class="treatment-detail-grid" id="hair-care-grid"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section-pad bg-blush">
+    <div class="container">
+      <div class="section-head-center reveal">
+        <span class="eyebrow">Patient Trust</span>
+        <h2 class="section-title">What Our Clients <span>Say</span></h2>
+      </div>
+      <div id="treatments-reviews-mount"></div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.CLINIC_DATA;
+      function renderCategory(cat, mountId) {
+        const el = document.getElementById(mountId);
+        const items = D.treatments.filter(t => t.category === cat);
+        el.innerHTML = items.map(t => `
+          <article class="treatment-row-card reveal">
+            <div class="treatment-row-img">${imgTag(t.image, t.name)}</div>
+            <div class="treatment-row-body">
+              <div>
+                <h3>${t.name}</h3>
+                <div class="treatment-row-bar"></div>
+                <p>${t.shortDesc}</p>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <button class="know-more-btn" data-open-treatment="${t.id}">Know More <span class="circle-ic">↗</span></button>
+                <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">${t.duration}</span>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      renderCategory("face", "face-care-grid");
+      renderCategory("body", "body-care-grid");
+      renderCategory("hair", "hair-care-grid");
+      renderReviewsInto("treatments-reviews-mount");
+    });
+  </script>
+</body>
+</html>

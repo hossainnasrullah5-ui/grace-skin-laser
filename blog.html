@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Skincare Journal &amp; Blog — Sadie Aesthetics</title>
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow">Dermatology Journal</span>
+      <h1>Skincare Insights &amp; <span>Guides</span></h1>
+      <p>Evidence-based guides on laser safety, acne scar care, hair restoration, and glowing skin written with our dermatologists.</p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-blush">
+    <div class="container">
+      <div class="filter-tabs" id="blogFilterTabs">
+        <button class="tab-btn active" data-bcat="All">All Articles</button>
+        <button class="tab-btn" data-bcat="Face Care">Face Care</button>
+        <button class="tab-btn" data-bcat="Laser Science">Laser Science</button>
+        <button class="tab-btn" data-bcat="Hair Care">Hair Care</button>
+        <button class="tab-btn" data-bcat="Aftercare">Aftercare</button>
+      </div>
+
+      <div class="blog-grid" id="blogGridMount"></div>
+
+      <div class="social-connect-banner reveal">
+        <div class="social-box">
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px;">Daily Skincare Tips</span>
+            <h3>Follow Us on Facebook</h3>
+            <p>Real before/after updates, offers &amp; live dermatologist Q&amp;As.</p>
+          </div>
+          <a href="#" id="fbConnectBtn" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Page →</a>
+        </div>
+        <div class="social-box">
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px;">Procedure Videos</span>
+            <h3>Watch Us on YouTube</h3>
+            <p>Full clinic walkthroughs, laser explainers &amp; patient stories.</p>
+          </div>
+          <a href="#" id="ytConnectBtn" target="_blank" rel="noopener" class="btn btn-rose btn-sm">Watch Videos →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.CLINIC_DATA;
+      const C = window.CLINIC_CONFIG;
+      document.getElementById("fbConnectBtn").href = C.facebookUrl;
+      document.getElementById("ytConnectBtn").href = C.youtubeUrl;
+
+      const grid = document.getElementById("blogGridMount");
+      function renderBlogs(cat) {
+        const list = cat === "All" ? D.blogs : D.blogs.filter(b => b.category === cat);
+        grid.innerHTML = list.map(art => `
+          <article class="blog-card">
+            <div class="blog-cover">${imgTag(art.image, art.title)}</div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span class="blog-cat">${art.category}</span>
+                <span>${art.date}</span>
+                <span>• ${art.readTime}</span>
+              </div>
+              <h3>${art.title}</h3>
+              <p>${art.excerpt}</p>
+              <div>
+                <button class="know-more-btn" data-open-article="${art.id}">Read Full Article <span class="circle-ic">→</span></button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+      renderBlogs("All");
+
+      document.querySelectorAll("#blogFilterTabs .tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#blogFilterTabs .tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderBlogs(btn.dataset.bcat);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

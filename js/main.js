@@ -1,6 +1,7 @@
 /* ==========================================================================
    Clinic Main Interactive Engine
-   Shared Header/Footer, Smart Image Fallback, Before/After Sliders, Modals & WhatsApp Booking
+   Shared Header/Footer, Smart Image Fallback, Before/After Sliders,
+   Modals, Google Sheet Sync & WhatsApp Booking
    ========================================================================== */
 
 (function () {
@@ -58,7 +59,8 @@
     const faceItems = D.treatments.filter((t) => t.category === "face");
     const bodyItems = D.treatments.filter((t) => t.category === "body");
     const hairItems = D.treatments.filter((t) => t.category === "hair");
-    const isActive = (p) => (currentPage === p ? "active" : "");
+    const isActive = (p) =>
+      currentPage === p || currentPage === p.replace(".html", "") ? "active" : "";
 
     mount.innerHTML = `
       <div class="top-strip">
@@ -221,7 +223,8 @@
                   </svg>
                 </a>
               </div>
-       </div>
+            </div>
+
             <div class="footer-col">
               <h4>Contact Clinic</h4>
               <ul class="footer-contact-list">
@@ -264,29 +267,27 @@
 
       <div class="floating-stack">
         <button class="float-top-btn" id="scrollTopBtn" aria-label="Back to top">↑</button>
-        <!-- floating-stack এর ভেতরে float-wa-btn এর বদলে এটা বসাও -->
-<button class="float-wa-btn" id="quickChatToggle" aria-label="Quick Clinic Assistant" title="Quick Chat">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.98.58 3.83 1.58 5.39L2 22l4.75-1.53A9.96 9.96 0 0 0 12.03 22C17.56 22 22 17.51 22 12S17.56 2 12.03 2zm5.82 14.13c-.24.68-1.42 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.88-4.26-5.03-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.11 1.33 2.41 1.48.3.15.47.13.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z"/>
-  </svg>
-</button>
+        <button class="float-wa-btn" id="quickChatToggle" aria-label="Quick Clinic Assistant" title="Quick Chat">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.98.58 3.83 1.58 5.39L2 22l4.75-1.53A9.96 9.96 0 0 0 12.03 22C17.56 22 22 17.51 22 12S17.56 2 12.03 2zm5.82 14.13c-.24.68-1.42 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.88-4.26-5.03-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.11 1.33 2.41 1.48.3.15.47.13.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z"/>
+          </svg>
+        </button>
 
-<!-- এর ঠিক নিচেই পপআপ বক্সটা রাখো -->
-<div class="quick-chat-box" id="quickChatBox">
-  <div class="qc-head">
-    <div>
-      <h4>${C.brandName}</h4>
-      <small>● Online • Instant WhatsApp Desk</small>
-    </div>
-    <button class="qc-close" id="quickChatClose">&times;</button>
-  </div>
-  <div class="qc-body">
-    <div class="qc-msg">Assalamu Alaikum! How can our dermatology desk help you today?</div>
-    <button class="qc-opt" data-qc-msg="Assalamu Alaikum! I want to book a Dermatologist Consultation.">📅 Book an Appointment</button>
-    <button class="qc-opt" data-qc-msg="Assalamu Alaikum! Could you please share treatment pricing and packages?">💎 Treatment Pricing &amp; Offers</button>
-    <button class="qc-opt" data-qc-msg="Assalamu Alaikum! Please share your exact clinic location and visiting hours.">📍 Location &amp; Visiting Hours</button>
-  </div>
-</div>
+        <div class="quick-chat-box" id="quickChatBox">
+          <div class="qc-head">
+            <div>
+              <h4>${C.brandName}</h4>
+              <small>● Online • Instant WhatsApp Desk</small>
+            </div>
+            <button class="qc-close" id="quickChatClose">&times;</button>
+          </div>
+          <div class="qc-body">
+            <div class="qc-msg">Assalamu Alaikum! How can our dermatology desk help you today?</div>
+            <button class="qc-opt" data-qc-msg="Assalamu Alaikum! I want to book a Dermatologist Consultation.">📅 Book an Appointment</button>
+            <button class="qc-opt" data-qc-msg="Assalamu Alaikum! Could you please share treatment pricing and packages?">💎 Treatment Pricing &amp; Offers</button>
+            <button class="qc-opt" data-qc-msg="Assalamu Alaikum! Please share your exact clinic location and visiting hours.">📍 Location &amp; Visiting Hours</button>
+          </div>
+        </div>
       </div>
 
       <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
@@ -294,7 +295,7 @@
           <button class="modal-close" data-close-modal>&times;</button>
           <span class="eyebrow">Instant Appointment</span>
           <h3 class="modal-title" id="bookingModalTitle">Book Your Consultation</h3>
-          <p class="modal-subtitle">Fill out your details below—your slot request opens directly in WhatsApp for instant confirmation.</p>
+          <p class="modal-subtitle">Fill out your details below—your slot request is saved with our desk and opens directly in WhatsApp for instant confirmation.</p>
           <form id="bookingForm">
             <div class="form-grid-2">
               <div class="form-group">
@@ -354,10 +355,11 @@
     const topBtn = document.getElementById("scrollTopBtn");
     window.addEventListener("scroll", () => topBtn.classList.toggle("show", window.scrollY > 420));
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
     const qcBox = document.getElementById("quickChatBox");
     document.getElementById("quickChatToggle").addEventListener("click", () => qcBox.classList.toggle("open"));
     document.getElementById("quickChatClose").addEventListener("click", () => qcBox.classList.remove("open"));
-    qcBox.querySelectorAll("[data-qc-msg]").forEach(btn => {
+    qcBox.querySelectorAll("[data-qc-msg]").forEach((btn) => {
       btn.addEventListener("click", () => {
         window.open(`https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(btn.dataset.qcMsg)}`, "_blank", "noopener");
         qcBox.classList.remove("open");
@@ -365,12 +367,14 @@
     });
 
     const dateInput = document.getElementById("bkDate");
-    if (dateInput) {
+    function setDefaultDate() {
+      if (!dateInput) return;
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       dateInput.value = tomorrow.toISOString().split("T")[0];
       dateInput.min = new Date().toISOString().split("T")[0];
     }
+    setDefaultDate();
 
     document.getElementById("bookingForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -380,6 +384,23 @@
       const date = document.getElementById("bkDate").value;
       const slot = document.getElementById("bkSlot").value;
       const notes = document.getElementById("bkNotes").value.trim();
+
+      // Save to Google Sheet in the background (prefix ' keeps leading 0 intact)
+      if (C.bookingSheetUrl && C.bookingSheetUrl.startsWith("https://")) {
+        fetch(C.bookingSheetUrl, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            name: name,
+            phone: phone ? "'" + phone : "",
+            treatment: treatment,
+            date: `${date} (${slot})`,
+            message: notes ? `[Appointment Modal] ${notes}` : "[Appointment Modal]"
+          })
+        }).catch((err) => console.error("Sheet Error:", err));
+      }
 
       const msg =
         `Assalamu Alaikum ${C.brandName}!\n` +
@@ -393,8 +414,9 @@
 
       window.open(`https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       closeAllModals();
-      showToast("Opening WhatsApp to confirm your appointment!");
+      showToast("Appointment saved & opening WhatsApp!");
       e.target.reset();
+      setDefaultDate();
     });
   }
 
@@ -516,7 +538,7 @@
 
       const trBtn = e.target.closest("[data-open-treatment]");
       if (trBtn) {
-        if (currentPage === "treatments.html" || currentPage === "index.html") {
+        if (currentPage === "treatments.html" || currentPage === "treatments" || currentPage === "index.html") {
           e.preventDefault();
           openTreatmentModal(trBtn.dataset.openTreatment);
         }
@@ -607,8 +629,8 @@
                   <div class="review-top">
                     <div class="reviewer-meta">
                       <div class="reviewer-avatar" style="overflow:hidden;padding:0;">
-  ${r.avatar ? `<img src="images/${r.avatar}" alt="${r.name}" style="width:100%;height:100%;object-fit:cover;">` : r.initials}
-</div>
+                        ${r.avatar ? `<img src="images/${r.avatar}" alt="${r.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.textContent='${r.initials}';">` : r.initials}
+                      </div>
                       <div>
                         <div class="reviewer-name">${r.name}</div>
                         <div class="reviewer-date">${r.date}</div>

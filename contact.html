@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <title>Contact &amp; Location — Sadie Aesthetics Clinic</title>
+  <title>Contact &amp; Location — Grace Skin and Laser</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%2307241E' stroke='%23C8A46B' stroke-width='2'/%3E%3Cpath d='M18 7C18 7 12 14 12 20C12 23.5 14.7 26 18 26C21.3 26 24 23.5 24 20C24 14 18 7 18 7Z' fill='%23C8A46B'/%3E%3C/svg%3E">
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -16,7 +17,7 @@
     <div class="container">
       <span class="eyebrow">Get In Touch</span>
       <h1>Contact <span>Our Clinic</span></h1>
-      <p>Have a question about treatments, pricing, or dermatologist availability? Send us a message directly or visit us in <span data-brand-location>Dhanmondi, Dhaka</span>.</p>
+      <p>Have a question about treatments, pricing, or dermatologist availability? Send us a message directly or visit us in <span data-brand-location>Gulshan 2, Dhaka</span>.</p>
     </div>
   </section>
 
@@ -25,7 +26,7 @@
       <div class="contact-form-card reveal">
         <span class="eyebrow">Send An Inquiry</span>
         <h2 class="section-title" style="font-size:2.2rem;">Direct Message to Our Desk</h2>
-        <p style="color:var(--text-body);margin-bottom:26px;">Fill out the form below—your message connects straight to our clinic WhatsApp team for a fast, private reply.</p>
+        <p style="color:var(--text-body);margin-bottom:26px;">Fill out the form below—your inquiry is saved directly with our reception desk and connects you straight to WhatsApp for a fast reply.</p>
 
         <form id="contactPageForm">
           <div class="form-grid-2">
@@ -68,8 +69,8 @@
           <div class="contact-info-icon">📞</div>
           <div>
             <h4>Hotline &amp; WhatsApp</h4>
-            <a href="#" id="ctPhone1Link" data-brand-phone>+880 1700-000000</a>
-            <a href="#" id="ctPhone2Link" data-brand-phone2>+880 1800-000000</a>
+            <a href="#" id="ctPhone1Link" data-brand-phone>+880 1335-990044</a>
+            <a href="#" id="ctPhone2Link" data-brand-phone2></a>
           </div>
         </div>
 
@@ -77,7 +78,7 @@
           <div class="contact-info-icon">📍</div>
           <div>
             <h4>Clinic Location</h4>
-            <p data-brand-address>House 42, Road 9/A, Satmasjid Road, Dhanmondi, Dhaka 1209</p>
+            <p data-brand-address>Block CEN(C), Level 5, Ventura Mall, House 14-A, Rd 103, Dhaka 1212</p>
           </div>
         </div>
 
@@ -85,7 +86,7 @@
           <div class="contact-info-icon">✉️</div>
           <div>
             <h4>Email Support</h4>
-            <a href="#" id="ctEmailLink" data-brand-email>care@sadieaesthetics.com</a>
+            <a href="#" id="ctEmailLink" data-brand-email>info@graceskinlaser.com</a>
           </div>
         </div>
 
@@ -93,7 +94,7 @@
           <div class="contact-info-icon">🕒</div>
           <div>
             <h4>Opening Hours</h4>
-            <p data-brand-hours>Sat – Thu: 11:00 AM – 8:30 PM | Fri: 3:00 PM – 8:30 PM</p>
+            <p data-brand-hours>Everyday: 11:00 AM – 8:30 PM</p>
           </div>
         </div>
       </div>
@@ -105,11 +106,19 @@
   <script src="js/config.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const C = window.CLINIC_CONFIG;
       document.getElementById("ctPhone1Link").href = "tel:" + C.phonePrimary.replace(/\s+/g, "");
-      document.getElementById("ctPhone2Link").href = "tel:" + C.phoneSecondary.replace(/\s+/g, "");
+
+      const phone2El = document.getElementById("ctPhone2Link");
+      if (C.phoneSecondary && C.phoneSecondary.trim()) {
+        phone2El.href = "tel:" + C.phoneSecondary.replace(/\s+/g, "");
+      } else {
+        phone2El.style.display = "none";
+      }
+
       document.getElementById("ctEmailLink").href = "mailto:" + C.email;
 
       document.getElementById("contactPageForm").addEventListener("submit", (e) => {
@@ -119,6 +128,23 @@
         const email = document.getElementById("ctEmail").value.trim();
         const subject = document.getElementById("ctSubject").value;
         const message = document.getElementById("ctMsg").value.trim();
+
+        // Save to Google Sheet in the background
+        if (C.bookingSheetUrl && C.bookingSheetUrl.startsWith("https://")) {
+          fetch(C.bookingSheetUrl, {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              name: name,
+              phone: phone,
+              treatment: subject,
+              date: "Contact Form",
+              message: (email ? "[Email: " + email + "] " : "") + message
+            })
+          }).catch((err) => console.error("Sheet Error:", err));
+        }
 
         const text =
           `Assalamu Alaikum ${C.brandName}!\n` +
@@ -130,7 +156,9 @@
           `• Message: ${message}`;
 
         window.open(`https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-        showToast("Opening WhatsApp to send your inquiry!");
+        if (typeof showToast === "function") {
+          showToast("Inquiry saved & opening WhatsApp!");
+        }
         e.target.reset();
       });
     });

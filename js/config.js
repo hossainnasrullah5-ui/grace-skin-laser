@@ -20,5 +20,7 @@ window.CLINIC_CONFIG = {
   instagramUrl: "https://instagram.com",
   youtubeUrl: "https://youtube.com",
   mapEmbedUrl: "https://maps.google.com/maps?q=Ventura+Mall,+House+14-A,+Road+103,+Dhaka+1212&t=&z=15&ie=UTF8&iwloc=&output=embed",
-  developerCredit: "Nasrullah Visuals"
+  developerCredit: "Nasrullah Visuals",
+  bookingSheetUrl: "https://script.google.com/macros/s/AKfycbwiBalArbFQMfikjQkbBcrYfy7YqUC3MgIpJxA3DKnff_92KCCqFmU5dRy3DIqb3RcyvQ/exec"
+   
 };

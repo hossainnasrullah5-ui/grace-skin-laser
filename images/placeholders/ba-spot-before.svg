@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4D9D4"/>
+      <stop offset="100%" stop-color="#E2B2AA"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  
+        <circle cx="400.0" cy="264.0" r="144.0" fill="#D6948E" opacity="0.32"/>
+        <circle cx="336.0" cy="234.0" r="9" fill="#B55B64" opacity="0.45"/>
+        <circle cx="455.99999999999994" cy="282.0" r="8" fill="#B55B64" opacity="0.42"/>
+        <circle cx="384.0" cy="312.0" r="7" fill="#B55B64" opacity="0.38"/>
+        <circle cx="440.00000000000006" cy="216.0" r="6" fill="#B55B64" opacity="0.35"/>
+        <rect x="28" y="28" width="122" height="36" rx="18" fill="#0B362E" opacity="0.88"/>
+        <text x="89" y="51" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.5">BEFORE</text>
+        
+  <text x="400.0" y="456.0" font-family="Georgia, serif" font-size="33" font-weight="600" fill="#0B362E" text-anchor="middle">Dark Spots — Before</text>
+  <text x="400.0" y="498.0" font-family="Arial, sans-serif" font-size="16" fill="#5C6865" text-anchor="middle">Melasma & sun pigmentation</text>
+  <rect x="260.0" y="525.0" width="280" height="28" rx="14" fill="rgba(11,54,46,0.08)"/>
+  <text x="400.0" y="543.0" font-family="monospace" font-size="12" fill="#0B362E" text-anchor="middle">images/ba-spot-before.jpg</text>
+</svg>

@@ -221,7 +221,7 @@
                   </svg>
                 </a>
               </div>
-
+       </div>
             <div class="footer-col">
               <h4>Contact Clinic</h4>
               <ul class="footer-contact-list">

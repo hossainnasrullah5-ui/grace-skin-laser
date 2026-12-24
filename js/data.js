@@ -304,36 +304,48 @@ window.CLINIC_DATA = {
     ]
   },
 
-  reviews: [
+ 
+reviews: [
     {
       name: "Nilufa Yasmin",
       avatar: "rev-1.jpg",
       date: "2 weeks ago",
-      initials: "NY",
+      initials: "N",
+      rating: 5,
       text: "Alhamdulillah, completely satisfied with my HydraFacial and pigmentation sessions. The clinic feels spotless and peaceful, and the doctor actually listens before suggesting anything."
     },
     {
       name: "Fatema Raisha",
+      avatar: "rev-2.jpg",
       date: "1 month ago",
-      initials: "FR",
+      initials: "F",
+      rating: 5,
       text: "Best aesthetic clinic experience in Dhaka. Their laser hair removal machine is genuinely painless and the female therapists are so polite and professional."
     },
     {
       name: "Israt Jahan",
       date: "1 month ago",
-      initials: "IJ",
+      initials: "I",
+      avatarBg: "#0F3838",
+      avatarColor: "#5CE1D6",
+      rating: 5,
       text: "Much better hygiene and doctor attention than other centers I tried. My acne scars faded visibly after just three CO2 laser sessions. Highly recommended!"
     },
     {
       name: "Tanvir Ahmed",
       date: "2 months ago",
-      initials: "TA",
-      text: "Took 4 sessions of GFC Hair Treatment here for my thinning crown. Hair fall stopped within the first month and baby hairs are already filling in."
+      initials: "T",
+      avatarBg: "#5E35B1",
+      avatarColor: "#FFFFFF",
+      rating: 4,
+      text: "Took 4 sessions of GFC Hair Treatment here for my thinning crown and hair fall stopped within the first month. Evening slots fill up fast, though their WhatsApp desk helped reschedule smoothly."
     },
     {
       name: "Nusrat Chowdhury",
+      avatar: "rev-5.jpg",
       date: "2 months ago",
-      initials: "NC",
+      initials: "N",
+      rating: 5,
       text: "Came in before my wedding for a customized glow plan. Zero pushy upselling—just honest dermatology advice and gorgeous natural results."
     }
   ],

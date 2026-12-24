@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Clinic Main Interactive Engine
+   Clinic Main Interactive Engine (Bangladesh Edition)
    Shared Header/Footer, Smart Image Fallback, Before/After Sliders,
-   Modals, Google Sheet Sync & WhatsApp Booking
+   Video Player (.mp4/YouTube), Infinite Reviews, 75% Star SVG & WhatsApp Booking
    ========================================================================== */
 
 (function () {
@@ -39,12 +39,10 @@
     <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <circle cx="18" cy="18" r="16.5" stroke="#C8A46B" stroke-width="1" opacity="0.35"/>
       <circle cx="18" cy="18" r="14.5" stroke="#C8A46B" stroke-width="1" stroke-dasharray="2 1.5" opacity="0.6"/>
-      <!-- Luxury Monogram & Aesthetic Medical Lotus Motif -->
       <path d="M18 6.5C18 6.5 18.5 9.5 21 12C23.5 14.5 25.5 14.5 25.5 16.5C25.5 20.5 22 23.5 18 23.5C14 23.5 10.5 20.5 10.5 16.5C10.5 14.5 12.5 14.5 15 12C17.5 9.5 18 6.5 18 6.5Z" stroke="#C8A46B" stroke-width="1.3" fill="rgba(197,117,128,0.18)"/>
       <path d="M18 9.5C18 9.5 16.5 13.5 13.5 15.5C12.5 16.2 12 17.2 12 18.5C12 21.2 14.7 22.5 18 22.5C21.3 22.5 24 21.2 24 18.5C24 17.2 23.5 16.2 22.5 15.5C19.5 13.5 18 9.5 18 9.5Z" stroke="#C8A46B" stroke-width="1.2"/>
       <path d="M18 11V23" stroke="#C8A46B" stroke-width="0.8" opacity="0.6"/>
       <path d="M11.5 16C14.5 17 18 15.5 18 15.5C18 15.5 21.5 17 24.5 16" stroke="#C8A46B" stroke-width="0.9" opacity="0.6"/>
-      <!-- Radiance & Sparkle Elements -->
       <path d="M18 4.5L19 5.5L18 6.5L17 5.5Z" fill="#C8A46B"/>
       <circle cx="18" cy="18.5" r="1.5" fill="#FCE8E3"/>
       <path d="M8 18L9 19L8 20L7 19Z" fill="#C8A46B" opacity="0.75"/>
@@ -182,7 +180,7 @@
           </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
             <button class="btn btn-white" data-open-booking="Dermatologist Consultation">Book an Appointment</button>
-            <a class="btn btn-rose" href="https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent('Hello ' + C.brandName + ', I would like to inquire about a consultation.')}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a class="btn btn-rose" href="https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent('Assalamu Alaikum ' + C.brandName + ', I would like to inquire about a consultation.')}" target="_blank" rel="noopener">Chat on WhatsApp</a>
           </div>
         </div>
       </section>
@@ -295,7 +293,7 @@
           <button class="modal-close" data-close-modal>&times;</button>
           <span class="eyebrow">Instant Appointment</span>
           <h3 class="modal-title" id="bookingModalTitle">Book Your Consultation</h3>
-          <p class="modal-subtitle">Fill out your details below—your slot request is saved with our desk and opens directly in WhatsApp for instant confirmation.</p>
+          <p class="modal-subtitle">Fill out your details below—your slot request opens directly in WhatsApp for instant confirmation.</p>
           <form id="bookingForm">
             <div class="form-grid-2">
               <div class="form-group">
@@ -385,23 +383,6 @@
       const slot = document.getElementById("bkSlot").value;
       const notes = document.getElementById("bkNotes").value.trim();
 
-      // Save to Google Sheet in the background (prefix ' keeps leading 0 intact)
-      if (C.bookingSheetUrl && C.bookingSheetUrl.startsWith("https://")) {
-        fetch(C.bookingSheetUrl, {
-          method: "POST",
-          mode: "no-cors",
-          keepalive: true,
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            name: name,
-            phone: phone ? "'" + phone : "",
-            treatment: treatment,
-            date: `${date} (${slot})`,
-            message: notes ? `[Appointment Modal] ${notes}` : "[Appointment Modal]"
-          })
-        }).catch((err) => console.error("Sheet Error:", err));
-      }
-
       const msg =
         `Assalamu Alaikum ${C.brandName}!\n` +
         `I would like to book an appointment:\n\n` +
@@ -414,7 +395,7 @@
 
       window.open(`https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
       closeAllModals();
-      showToast("Appointment saved & opening WhatsApp!");
+      showToast("Opening WhatsApp to confirm your appointment!");
       e.target.reset();
       setDefaultDate();
     });
@@ -430,6 +411,8 @@
 
   function closeAllModals() {
     document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+    const vidBody = document.getElementById("videoModalBody");
+    if (vidBody) vidBody.innerHTML = "";
     document.body.style.overflow = "";
   }
 
@@ -506,20 +489,75 @@
     document.body.style.overflow = "hidden";
   };
 
-  window.openVideoModal = function (title, subtitle) {
+  window.openVideoModal = function (title, subtitle, videoUrl, posterImg) {
     closeAllModals();
     const box = document.getElementById("videoModalBody");
+    let mediaHtml = "";
+
+    const isClinicTour = /\b(inside|clinic|tour)\b/i.test(title);
+    const isLaserGuide = /\b(safety|guide|explained|safer)\b/i.test(title);
+
+    const modalEyebrow = isClinicTour ? "Clinic Tour" : "Clinical Showcase";
+    const footerNote = isClinicTour
+      ? `Private suites in ${C.locationShort} • Dermatologist-led care`
+      : `Performed by certified dermatologists in ${C.locationShort}`;
+    const ctaLabel = isClinicTour
+      ? "Book Your Visit"
+      : isLaserGuide
+        ? "Book a Consultation"
+        : "Book This Treatment";
+    const bookingTarget = /hydrafacial/i.test(title)
+      ? "HydraFacial MD"
+      : isClinicTour || isLaserGuide
+        ? "General Dermatologist Consultation"
+        : title;
+
+    if (videoUrl && /\.(mp4|webm|ogg)$/i.test(videoUrl)) {
+      mediaHtml = `
+        <div style="border-radius:18px;overflow:hidden;background:#07241E;margin-bottom:20px;">
+          <video controls autoplay playsinline style="width:100%;max-height:420px;display:block;object-fit:contain;background:#07241E;" ${posterImg ? `poster="images/${posterImg}"` : ""}>
+            <source src="${videoUrl}" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+        </div>
+      `;
+    } else if (videoUrl && /youtube\.com|youtu\.be|vimeo\.com/i.test(videoUrl)) {
+      mediaHtml = `
+        <div style="position:relative;padding-bottom:56.25%;height:0;border-radius:18px;overflow:hidden;background:#07241E;margin-bottom:20px;">
+          <iframe src="${videoUrl}" title="${title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+        </div>
+      `;
+    } else {
+      const previewImg = posterImg || "welcome-clinic.jpg";
+      mediaHtml = `
+        <div style="position:relative;border-radius:18px;overflow:hidden;background:#07241E;margin-bottom:20px;">
+          <div style="max-height:310px;overflow:hidden;opacity:0.42;">
+            ${imgTag(previewImg, title)}
+          </div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;color:#FFF;background:linear-gradient(180deg,rgba(7,36,30,0.45),rgba(7,36,30,0.88));">
+            <span style="font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:#C8A46B;margin-bottom:8px;">Dermatologist-Led Care • ${C.locationShort}</span>
+            <h4 style="font-family:var(--font-serif);font-size:1.65rem;margin-bottom:10px;">Inside Our Private Treatment Suite</h4>
+            <p style="font-size:0.9rem;color:rgba(255,255,255,0.86);max-width:470px;margin:0 auto 20px;">Every procedure is performed in a sterile suite using FDA-approved technology and personalized aftercare guidance.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <button class="btn btn-rose btn-sm" data-open-booking="${bookingTarget}">${ctaLabel}</button>
+              <a class="btn btn-white btn-sm" href="https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent('Assalamu Alaikum ' + C.brandName + ', could you share more details about ' + title + '?')}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     box.innerHTML = `
       <button class="modal-close" data-close-modal>&times;</button>
-      <span class="eyebrow">Clinic Video Showcase</span>
+      <span class="eyebrow">${modalEyebrow}</span>
       <h3 class="modal-title">${title}</h3>
       <p class="modal-subtitle">${subtitle}</p>
-      <div style="background:linear-gradient(135deg,#0B362E,#184F44);color:#FFF;border-radius:18px;padding:48px 28px;text-align:center;margin-bottom:20px;">
-        <div style="width:64px;height:64px;border-radius:50%;background:rgba(200,164,107,0.2);border:1px solid #C8A46B;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">▶</div>
-        <h4 style="font-family:var(--font-serif);font-size:1.6rem;margin-bottom:8px;">Ready for Your Clinic Video or YouTube Embed</h4>
-        <p style="font-size:0.9rem;color:rgba(255,255,255,0.8);max-width:460px;margin:0 auto 20px;">Embed your clinic's YouTube walkthrough or promotional commercial right here in seconds.</p>
-        <button class="btn btn-rose btn-sm" data-open-booking="${title}">Book This Treatment</button>
-      </div>
+      ${mediaHtml}
+      ${videoUrl ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <span style="font-size:0.86rem;color:var(--text-muted);">${footerNote}</span>
+        <button class="btn btn-primary btn-sm" data-open-booking="${bookingTarget}">${ctaLabel}</button>
+      </div>` : ""}
     `;
     document.getElementById("videoModal").classList.add("open");
     document.body.style.overflow = "hidden";
@@ -555,7 +593,12 @@
       const vidBtn = e.target.closest("[data-open-video]");
       if (vidBtn) {
         e.preventDefault();
-        openVideoModal(vidBtn.dataset.openVideo, vidBtn.dataset.videoSub || "Inside our dermatology suite");
+        openVideoModal(
+          vidBtn.dataset.openVideo,
+          vidBtn.dataset.videoSub || "Inside our dermatology suite",
+          vidBtn.dataset.videoUrl || "",
+          vidBtn.dataset.videoPoster || ""
+        );
         return;
       }
 
@@ -611,11 +654,32 @@
       ? `from <strong>${C.reviewCount}</strong> reviews`
       : `on <strong>${C.reviewCount}</strong>`;
 
+    function buildStarsSvg(rating, size, gradId) {
+      const full = Math.floor(rating);
+      const hasHalf = rating - full > 0;
+      let html = "";
+      for (let i = 1; i <= 5; i++) {
+        let fill = "#DCE1DF";
+        if (i <= full) {
+          fill = "#F4B400";
+        } else if (i === full + 1 && hasHalf) {
+          fill = `url(#${gradId})`;
+        }
+        html += `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" style="display:inline-block;flex-shrink:0;">
+          ${i === full + 1 && hasHalf ? `<defs><linearGradient id="${gradId}"><stop offset="75%" stop-color="#F4B400"/><stop offset="75%" stop-color="#DCE1DF"/></linearGradient></defs>` : ""}
+          <path fill="${fill}" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+        </svg>`;
+      }
+      return html;
+    }
+
+    const avgRating = parseFloat(C.googleRating) || 4.9;
+
     el.innerHTML = `
       <div class="reviews-layout">
         <div class="google-summary-card">
           <div class="label">EXCELLENT</div>
-          <div class="stars-row">★★★★★</div>
+          <div class="stars-row" style="display:flex;justify-content:center;gap:3px;">${buildStarsSvg(avgRating, 21, `${containerId}-avg-half`)}</div>
           <div class="count">Rated <strong>${C.googleRating}/5</strong> ${reviewLabel}</div>
           <div class="google-wordmark">
             <span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span>
@@ -623,12 +687,12 @@
         </div>
         <div class="reviews-track-wrap">
           <div class="reviews-grid" id="${containerId}-track">
-            ${D.reviews.map((r) => `
+            ${D.reviews.map((r, idx) => `
               <article class="review-card">
                 <div>
                   <div class="review-top">
                     <div class="reviewer-meta">
-                      <div class="reviewer-avatar" style="overflow:hidden;padding:0;">
+                      <div class="reviewer-avatar" style="overflow:hidden;padding:0;${r.avatarBg ? `background:${r.avatarBg};` : ""}${r.avatarColor ? `color:${r.avatarColor};` : ""}font-size:1.15rem;font-weight:600;">
                         ${r.avatar ? `<img src="images/${r.avatar}" alt="${r.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.textContent='${r.initials}';">` : r.initials}
                       </div>
                       <div>
@@ -638,7 +702,10 @@
                     </div>
                     <span style="font-weight:800;font-size:1.05rem;color:#4285F4;">G</span>
                   </div>
-                  <div class="review-stars">★★★★★ <span class="verified-check">✓</span></div>
+                  <div class="review-stars">
+                    <span style="display:inline-flex;align-items:center;gap:2px;">${buildStarsSvg(r.rating || 5, 16, `${containerId}-rev-${idx}`)}</span>
+                    <span class="verified-check">✓</span>
+                  </div>
                   <p class="review-text">${r.text}</p>
                 </div>
               </article>
@@ -653,8 +720,30 @@
     `;
 
     const track = document.getElementById(`${containerId}-track`);
-    el.querySelector(`[data-rev-prev]`).addEventListener("click", () => track.scrollBy({ left: -340, behavior: "smooth" }));
-    el.querySelector(`[data-rev-next]`).addEventListener("click", () => track.scrollBy({ left: 340, behavior: "smooth" }));
+    const prevBtn = el.querySelector(`[data-rev-prev]`);
+    const nextBtn = el.querySelector(`[data-rev-next]`);
+
+    function getStep() {
+      const card = track.querySelector(".review-card");
+      return card ? card.offsetWidth + 20 : 340;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (track.scrollLeft <= 10) {
+        track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: -getStep(), behavior: "smooth" });
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= maxScroll - 10) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: getStep(), behavior: "smooth" });
+      }
+    });
   };
 
   window.renderDoctorsInto = function (containerId) {

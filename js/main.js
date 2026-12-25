@@ -801,3 +801,30 @@
     setTimeout(initScrollEffects, 60);
   });
 })();
+
+/* Ambient Blur Backdrop for Treatment & Article Modal Images */
+(function () {
+  function applyAmbientBackdrop(modalBodyId) {
+    const body = document.getElementById(modalBodyId);
+    if (!body) return;
+    const img = body.querySelector("img");
+    if (!img || !img.parentElement) return;
+    const wrap = img.parentElement;
+    wrap.classList.add("modal-ambient-frame");
+    img.classList.add("modal-ambient-fg");
+    const bg = img.cloneNode(true);
+    bg.className = "modal-ambient-bg";
+    bg.alt = "";
+    bg.setAttribute("aria-hidden", "true");
+    wrap.insertBefore(bg, img);
+  }
+
+  ["openTreatmentModal", "openArticleModal"].forEach((fnName) => {
+    const orig = window[fnName];
+    if (typeof orig !== "function") return;
+    window[fnName] = function () {
+      orig.apply(this, arguments);
+      applyAmbientBackdrop(fnName === "openTreatmentModal" ? "treatmentModalBody" : "articleModalBody");
+    };
+  });
+})();

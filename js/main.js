@@ -828,3 +828,12 @@
     };
   });
 })();
+
+/* Auto-inject Clinic Lotus Favicon across all pages */
+(function () {
+  const link = document.querySelector("link[rel~='icon']") || document.createElement("link");
+  link.rel = "icon";
+  link.type = "image/svg+xml";
+  link.href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#0B362E"/><circle cx="18" cy="18" r="14.5" fill="none" stroke="#C8A46B" stroke-width="1.1" stroke-dasharray="2 1.5" opacity="0.7"/><path d="M18 6.5C18 6.5 18.5 9.5 21 12C23.5 14.5 25.5 14.5 25.5 16.5C25.5 20.5 22 23.5 18 23.5C14 23.5 10.5 20.5 10.5 16.5C10.5 14.5 12.5 14.5 15 12C17.5 9.5 18 6.5 18 6.5Z" stroke="#C8A46B" stroke-width="1.4" fill="rgba(197,117,128,0.28)"/><circle cx="18" cy="18.5" r="1.8" fill="#FCE8E3"/></svg>`);
+  document.head.appendChild(link);
+})();

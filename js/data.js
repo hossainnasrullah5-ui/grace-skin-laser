@@ -308,7 +308,7 @@ window.CLINIC_DATA = {
 reviews: [
     {
       name: "Nilufa Yasmin",
-      avatar: "rev-1.jpg",
+      avatar: "review-1.jpg",
       date: "2 weeks ago",
       initials: "N",
       rating: 5,
@@ -316,7 +316,7 @@ reviews: [
     },
     {
       name: "Fatema Raisha",
-      avatar: "rev-2.jpg",
+      avatar: "review-2.jpg",
       date: "1 month ago",
       initials: "F",
       rating: 5,
@@ -342,7 +342,7 @@ reviews: [
     },
     {
       name: "Nusrat Chowdhury",
-      avatar: "rev-5.jpg",
+      avatar: "review-5.jpg",
       date: "2 months ago",
       initials: "N",
       rating: 5,
